@@ -1,2 +1,2 @@
 # My-First-Project
-My First Project In GitHun
+My First Project In GitHub
