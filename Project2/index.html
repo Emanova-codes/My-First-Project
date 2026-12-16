@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LENS | عالم التصوير</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">LENS<span>.</span></a>
+
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#gallery">معرض الصور</a></li>
+                <li><a href="#categories">التصنيفات</a></li>
+                <li><a href="#about">عن الموقع</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+
+            <a href="#gallery" class="nav-btn">اكتشف الصور</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="subtitle">اكتشف جمال العالم من خلال عدستك</p>
+                <h1>كل صورة تحكي <span>حكاية</span></h1>
+                <p class="hero-text">
+                    عالم من الإبداع والجمال، اكتشف الصور واستمتع
+                    بتفاصيل اللحظات التي لا تُنسى.
+                </p>
+                <a href="#gallery" class="main-btn">استكشف المعرض</a>
+            </div>
+        </section>
+
+        <section class="categories" id="categories">
+            <div class="section-heading">
+                <p>اكتشف عالمنا</p>
+                <h2>تصنيفات التصوير</h2>
+            </div>
+
+            <div class="category-grid">
+                <a href="#gallery" class="category-card" data-category="nature">
+                    <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=600" alt="الطبيعة">
+                    <h3>الطبيعة</h3>
+                </a>
+
+                <a href="#gallery" class="category-card" data-category="travel">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600" alt="السفر">
+                    <h3>السفر</h3>
+                </a>
+
+                <a href="#gallery" class="category-card" data-category="city">
+                    <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=600" alt="المدن">
+                    <h3>المدن</h3>
+                </a>
+
+                <a href="#gallery" class="category-card" data-category="art">
+                    <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600" alt="الفن">
+                    <h3>الفن والجمال</h3>
+                </a>
+            </div>
+        </section>
+
+        <section class="gallery" id="gallery">
+            <div class="section-heading">
+                <p>لحظات تستحق المشاهدة</p>
+                <h2>معرض الصور</h2>
+            </div>
+
+            <div class="gallery-controls">
+                <input type="search" id="searchInput" placeholder="ابحث عن صورة...">
+
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">الكل</button>
+                    <button class="filter-btn" data-filter="nature">الطبيعة</button>
+                    <button class="filter-btn" data-filter="travel">السفر</button>
+                    <button class="filter-btn" data-filter="city">المدن</button>
+                    <button class="filter-btn" data-filter="art">الفن</button>
+                </div>
+            </div>
+
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </section>
+
+        <section class="about" id="about">
+            <div class="about-content">
+                <p class="subtitle">من نحن؟</p>
+                <h2>التصوير ليس مجرد صورة، بل إحساس</h2>
+                <p>
+                    LENS مساحة تجمع عشاق التصوير والإبداع،
+                    لنشارك أجمل اللحظات ونكتشف العالم من زوايا مختلفة.
+                </p>
+                <a href="#contact" class="main-btn">تواصل معنا</a>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <div class="section-heading">
+                <p>يسعدنا تواصلك</p>
+                <h2>تواصل معنا</h2>
+            </div>
+
+            <form id="contactForm">
+                <input type="text" id="userName" placeholder="اسمك" required>
+                <input type="email" id="userEmail" placeholder="البريد الإلكتروني" required>
+                <textarea id="userMessage" placeholder="اكتب رسالتك..." required></textarea>
+                <button type="submit" class="main-btn">إرسال الرسالة</button>
+                <p id="formMessage"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <a href="#" class="logo">LENS<span>.</span></a>
+        <p>كل صورة تحكي حكاية © 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
