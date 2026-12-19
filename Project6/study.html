@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رفيق المذاكرة</title>
+  <link rel="stylesheet" href="study.css">
+</head>
+<body>
+
+<header>
+  <h1>رفيق المذاكرة 📚</h1>
+  <p>كل موادك ومحاضراتك في مكان واحد</p>
+</header>
+
+<main>
+
+  <section id="homePage">
+    <h2>الرئيسية</h2>
+
+    <div class="home-card" onclick="showSubjects()">
+      <span>📚</span>
+      <h3>المواد الدراسية</h3>
+      <p>موادك وفصولك ومحاضراتك</p>
+    </div>
+
+    <div class="home-card" onclick="openAchievements()">
+      <span>🏆</span>
+      <h3>إنجازات المذاكرة</h3>
+      <p>تابعي تقدمك وحققي أهدافك</p>
+    </div>
+  </section>
+
+  <section id="subjectsPage" class="hidden">
+    <button onclick="goHome()">← الرئيسية</button>
+    <h2>المواد الدراسية</h2>
+    <div id="subjectsContainer" class="grid"></div>
+  </section>
+
+  <section id="chaptersPage" class="hidden">
+    <button onclick="showSubjects()">← المواد</button>
+    <h2 id="subjectTitle"></h2>
+    <p>اختاري الفصل اللي عايزة تذاكريه</p>
+    <div id="chaptersContainer" class="grid"></div>
+  </section>
+
+  <section id="contentPage" class="hidden">
+    <button onclick="goChapters()">← الفصول</button>
+    <h2 id="chapterTitle"></h2>
+
+    <div class="tabs">
+      <button onclick="showSection('lectures')">المحاضرات</button>
+      <button onclick="showSection('summaries')">الملخصات</button>
+      <button onclick="showSection('notes')">الملاحظات</button>
+      <button onclick="showSection('tasks')">الواجبات</button>
+      <button onclick="showSection('files')">الملفات</button>
+    </div>
+
+    <div id="contentArea"></div>
+  </section>
+
+  <section id="achievementsPage" class="hidden">
+    <button onclick="goHome()">← الرئيسية</button>
+
+    <h2>🏆 إنجازات المذاكرة</h2>
+    <p>كل خطوة بتقربيكي من هدفك 💙</p>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span>🏆</span>
+        <h3 id="totalAchievements">0</h3>
+        <p>إجمالي الإنجازات</p>
+      </div>
+
+      <div class="stat-card">
+        <span>📅</span>
+        <h3 id="studyDays">0</h3>
+        <p>أيام المذاكرة</p>
+      </div>
+    </div>
+
+    <div class="goal-card">
+      <h3>🎯 هدفي الأسبوعي</h3>
+
+      <label for="weeklyGoal">عدد الإنجازات المستهدف:</label>
+
+      <input
+        type="number"
+        id="weeklyGoal"
+        min="1"
+        max="100"
+        placeholder="مثلاً 5"
+      >
+
+      <button onclick="saveGoal()">حفظ الهدف</button>
+
+      <p id="goalText">حددي هدفك الأسبوعي</p>
+
+      <div class="progress-bg">
+        <div id="progressBar"></div>
+      </div>
+
+      <p id="progressText">0%</p>
+    </div>
+
+    <div class="achievement-form">
+      <h3>✨ أضيفي إنجاز جديد</h3>
+
+      <input
+        type="text"
+        id="achievementInput"
+        placeholder="اكتبي الإنجاز اللي حققتيه"
+      >
+
+      <button onclick="addAchievement()">إضافة إنجاز +</button>
+    </div>
+
+    <h3>إنجازاتي السابقة</h3>
+    <div id="achievementsList"></div>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>رفيق المذاكرة 💙</p>
+</footer>
+
+<script src="study.js"></script>
+</body>
+</html>
