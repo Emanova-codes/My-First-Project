@@ -1,0 +1,202 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #faf7f2;
+    color: #51443e;
+}
+
+header {
+    background: #fff;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 10px #0000000a;
+}
+
+header h2 {
+    color: #b77b83;
+}
+
+nav a {
+    text-decoration: none;
+    color: #65544d;
+    margin: 0 10px;
+}
+
+nav a:hover {
+    color: #c47d8a;
+}
+
+.hero {
+    min-height: 430px;
+    background: linear-gradient(#0005, #0005),
+    url("https://images.unsplash.com/photo-1494972308805-463bc619d34e");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #c58b91;
+    color: white;
+    padding: 13px 28px;
+    border-radius: 25px;
+    text-decoration: none;
+}
+
+.flowers-section {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.flowers-section h2,
+.about h2 {
+    color: #a96f78;
+    font-size: 30px;
+}
+
+.subtitle {
+    margin: 12px 0 25px;
+    color: #88766d;
+}
+
+#search,
+#colorFilter {
+    padding: 13px;
+    border: 1px solid #e5d6d1;
+    border-radius: 10px;
+    background: white;
+    margin: 7px;
+    width: 220px;
+    outline: none;
+}
+
+.flowers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.flower-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #0000000b;
+    transition: 0.3s;
+    text-align: right;
+}
+
+.flower-card:hover {
+    transform: translateY(-7px);
+}
+
+.flower-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.flower-info {
+    padding: 18px;
+}
+
+.flower-info h3 {
+    color: #a96f78;
+    margin-bottom: 10px;
+}
+
+.flower-info p {
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.colors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.color-tag {
+    background: #f5e8e5;
+    color: #916b6b;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+}
+
+.quote {
+    background: #f0e3df;
+    text-align: center;
+    padding: 55px 20px;
+    color: #936c70;
+}
+
+.quote h2 {
+    margin-bottom: 12px;
+}
+
+.about {
+    text-align: center;
+    padding: 55px 10%;
+    line-height: 2;
+}
+
+footer {
+    background: #eee2dc;
+    padding: 20px;
+    text-align: center;
+    color: #806d65;
+}
+
+.empty {
+    grid-column: 1 / -1;
+    padding: 30px;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 5px;
+        font-size: 14px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}
