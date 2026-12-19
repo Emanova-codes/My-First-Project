@@ -1,0 +1,549 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#667A65">
+  <title>مأوى الروح</title>
+
+  <link rel="stylesheet" href="MawaAlRoh.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-icon">❀</span>
+    <div>
+      <h1>مأوى الروح</h1>
+      <p>مساحة تسكن فيها الروح</p>
+    </div>
+  </div>
+
+  <div class="top-actions">
+    <button id="themeToggle" class="icon-btn" aria-label="تغيير المظهر">☾</button>
+    <button id="menuBtn" class="icon-btn" aria-label="القائمة">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="side-title">القائمة الرئيسية</div>
+
+    <nav class="main-nav">
+      <button onclick="showPage('home')">⌂ الرئيسية</button>
+      <button onclick="showPage('quran')">۞ القرآن الكريم</button>
+      <button onclick="showPage('tafsir')">✧ تفسير القرآن الكريم</button>
+      <button onclick="showPage('adhkar')">◉ الأذكار</button>
+      <button onclick="showPage('hadith')">❞ الحديث الشريف</button>
+      <button onclick="showPage('seerah')">☪ السيرة النبوية</button>
+      <button onclick="showPage('learning')">✦ تعلم دينك</button>
+      <button onclick="showPage('library')">▤ المكتبة الإسلامية</button>
+      <button onclick="showPage('wird')">♡ وردي وإنجازاتي</button>
+      <button onclick="showPage('journal')">✎ يومياتي</button>
+      <button onclick="showPage('prayer')">◷ مواقيت الصلاة</button>
+      <button onclick="showPage('favorites')">☆ المفضلة</button>
+    </nav>
+
+    <p class="sidebar-quote">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</p>
+  </aside>
+
+  <main class="main-content">
+
+    <!-- الرئيسية -->
+    <section class="page active" id="home">
+
+      <div class="hero">
+        <span class="hero-flower">❀</span>
+        <p class="eyebrow">أهلًا بكِ في مأوى الروح</p>
+        <h2>هنا تجد الروح سكينتها</h2>
+        <p>رحلة صغيرة نحو معرفة الله والاقتراب منه.</p>
+        <button class="primary-btn" onclick="showPage('quran')">ابدئي رحلتكِ</button>
+      </div>
+
+      <div class="welcome-grid">
+
+        <div class="panel">
+          <p class="section-kicker">تاريخ اليوم</p>
+          <h3 id="todayDate">مرحبًا بكِ</h3>
+          <p>يوم جديد وفرصة جديدة للطاعة.</p>
+        </div>
+
+        <div class="panel">
+          <p class="section-kicker">رسالة اليوم</p>
+          <p id="dailyMessage">كل خطوة نحو الله بداية جميلة.</p>
+        </div>
+
+      </div>
+
+      <div class="panel verse-panel">
+        <p class="section-kicker">آية اليوم</p>
+        <h3 id="dailyVerse">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</h3>
+        <p id="dailyVerseSource">سورة الرعد: ٢٨</p>
+      </div>
+
+      <div class="panel">
+        <h3>آخر موضع قراءة</h3>
+        <p id="homeLastRead">لم تبدئي القراءة بعد.</p>
+        <button class="secondary-btn" onclick="showPage('quran')">متابعة القراءة</button>
+      </div>
+
+    </section>
+
+    
+   
+<!-- القرآن الكريم -->
+<section class="page" id="quran">
+
+  <div class="page-heading">
+    <span>۞</span>
+    <h2>القرآن الكريم</h2>
+    <p>نور القلوب وطمأنينة الأرواح</p>
+  </div>
+
+  <div class="panel">
+    <input
+      id="surahSearch"
+      class="field"
+      type="search"
+      placeholder="ابحثي عن سورة..."
+    >
+
+    <div id="surahList" class="surah-grid"></div>
+  </div>
+
+  <div class="panel">
+    <h3>آخر قراءة</h3>
+    <div id="quranLastRead">
+      لم يتم تسجيل قراءة بعد.
+    </div>
+  </div>
+
+</section>
+
+<!-- صفحة قراءة السورة -->
+<section class="page" id="surahReading">
+
+  <div class="page-heading">
+    <button class="secondary-btn" id="backToSurahs">
+      ← العودة إلى السور
+    </button>
+
+    <span>۞</span>
+    <h2 id="quranContent">اسم السورة</h2>
+    <p id="surahInfo">القرآن الكريم</p>
+  </div>
+
+  <!-- مشغل القرآن الكريم -->
+<div class="panel audio-player">
+
+  <h3>مشغل القرآن الكريم</h3>
+
+  <p id="audioStatus">اختاري القارئ وابدئي الاستماع</p>
+
+  <label for="quranReader">اختيار القارئ</label>
+
+  <select id="quranReader" class="field">
+    <option value="ar.alafasy">مشاري العفاسي</option>
+    <option value="ar.husary">محمود خليل الحصري</option>
+    <option value="ar.minshawi">محمد صديق المنشاوي</option>
+  </select>
+
+  <button class="btn" id="playFullSurah">
+    ▶ تشغيل السورة كاملة
+  </button>
+
+  <div class="audio-controls">
+    <button class="btn secondary" id="pauseQuran">
+      إيقاف مؤقت
+    </button>
+
+    <button class="btn secondary" id="stopQuranAudio">
+      إيقاف التلاوة
+    </button>
+  </div>
+
+  <p id="audioProgressText">لم تبدأ التلاوة بعد</p>
+
+<progress id="audioProgress" value="0" max="100"></progress>
+
+<button class="btn" id="resumeQuran">
+  استكمال التلاوة
+</button>
+
+  <audio id="quranAudio" controls preload="none"></audio>
+
+</div>
+
+  <div class="ayah-navigation">
+  <button class="btn secondary" id="prevAyah">
+    الآية السابقة
+  </button>
+
+  <span id="currentAyahInfo">الآية 1</span>
+
+  <button class="btn secondary" id="nextAyah">
+    الآية التالية
+  </button>
+</div>
+
+<!-- نظام تكرار الآيات -->
+<div class="panel repeat-panel">
+
+  <h3>مراجعة وحفظ القرآن</h3>
+
+  <label for="repeatStart">من الآية</label>
+  <input
+    type="number"
+    id="repeatStart"
+    class="field"
+    min="1"
+    value="1"
+  >
+
+  <label for="repeatEnd">إلى الآية</label>
+  <input
+    type="number"
+    id="repeatEnd"
+    class="field"
+    min="1"
+    value="1"
+  >
+
+  <label for="repeatCount">عدد مرات التكرار</label>
+  <select id="repeatCount" class="field">
+    <option value="3">3 مرات</option>
+    <option value="5">5 مرات</option>
+    <option value="10">10 مرات</option>
+    <option value="20">20 مرة</option>
+    <option value="0">بدون توقف</option>
+  </select>
+
+  <button class="btn" id="startRepeat">
+    بدء التكرار
+  </button>
+
+  <button class="btn secondary" id="stopRepeat">
+    إيقاف التكرار
+  </button>
+
+  <p id="repeatStatus">اختاري الآيات وعدد مرات التكرار.</p>
+
+</div>
+
+<div id="ayahContainer" class="quran-mushaf"></div>
+
+</section>
+
+
+<!-- تفسير القرآن الكريم -->
+<section class="page" id="tafsir">
+
+  <div class="page-heading">
+    <span>✧</span>
+    <h2>تفسير القرآن الكريم</h2>
+    <p>تدبّر وفهم لآيات كتاب الله</p>
+  </div>
+
+  <div class="panel tafsir-controls">
+
+    <label for="tafsirSurah">اختاري السورة</label>
+    <select id="tafsirSurah" class="field">
+      <option value="">جاري تحميل السور...</option>
+    </select>
+
+    <label for="tafsirMode">طريقة العرض</label>
+    <select id="tafsirMode" class="field">
+      <option value="ayah">تفسير آية محددة</option>
+      <option value="surah">تفسير السورة كاملة</option>
+    </select>
+
+    <div id="tafsirAyahGroup">
+      <label for="tafsirAyah">رقم الآية</label>
+      <input
+        type="number"
+        id="tafsirAyah"
+        class="field"
+        min="1"
+        value="1"
+        placeholder="رقم الآية"
+      >
+    </div>
+
+    <label for="tafsirEdition">كتاب التفسير</label>
+    <select id="tafsirEdition" class="field">
+      <option value="">جاري تحميل كتب التفسير...</option>
+    </select>
+
+    <button class="primary-btn" id="showTafsir">
+      عرض التفسير
+    </button>
+
+    <p id="tafsirStatus" aria-live="polite">
+      اختاري السورة وكتاب التفسير للبدء.
+    </p>
+
+  </div>
+
+  <div id="tafsirResults" class="tafsir-results" hidden>
+    <div class="page-heading">
+      <h2 id="tafsirResultTitle"></h2>
+      <p id="tafsirResultSource"></p>
+    </div>
+
+    <div id="tafsirResultContent"></div>
+  </div>
+
+</section>
+
+
+<!-- الأذكار -->
+<section class="page" id="adhkar">
+
+  <div class="page-heading">
+    <span>۞</span>
+    <h2>الأذكار والأدعية</h2>
+    <p>ذكرٌ يطمئن القلوب ويحيي الأرواح</p>
+  </div>
+
+  <div class="panel">
+    <label for="adhkarSearch">ابحثي عن ذكر</label>
+    <input
+      type="search"
+      id="adhkarSearch"
+      class="field"
+      placeholder="اكتبي كلمة للبحث..."
+    >
+
+    <label for="adhkarCategory">اختاري قسم الأذكار</label>
+    <select id="adhkarCategory" class="field">
+      <option value="">جاري تحميل الأقسام...</option>
+    </select>
+
+    <p id="adhkarStatus" aria-live="polite">
+      جاري تجهيز الأذكار...
+    </p>
+  </div>
+
+  <div class="adhkar-progress-panel" id="adhkarProgressPanel" hidden>
+    <p>إنجازك في القسم</p>
+    <div class="adhkar-progress-track">
+      <div id="adhkarProgressBar"></div>
+    </div>
+    <p id="adhkarProgressText">0 من 0</p>
+  </div>
+
+  <div id="adhkarList"></div>
+
+  <div class="panel adhkar-source">
+    <p>المصدر: مجموعة أذكار مستندة إلى كتاب حصن المسلم من أذكار الكتاب والسنة.</p>
+    <p>تظهر الأعداد والمراجع المتاحة مع كل ذكر.</p>
+  </div>
+
+</section>
+
+
+    <!-- الحديث الشريف -->
+    <section class="page" id="hadith">
+
+      <div class="page-heading">
+        <span>❧</span>
+        <h2>الحديث الشريف</h2>
+        <p>من هدي النبي ﷺ نتعلم</p>
+      </div>
+
+      <div class="panel">
+        <input id="hadithSearch" class="field" type="search" placeholder="ابحثي عن حديث...">
+        <div id="hadithList" class="content-grid"></div>
+      </div>
+
+    </section>
+
+    <!-- تفاصيل الحديث -->
+    <section class="page" id="hadithDetails">
+
+      <div class="page-heading">
+        <span>❧</span>
+        <h2>تفاصيل الحديث</h2>
+      </div>
+
+      <div class="panel">
+        <div id="hadithDetailsContent"></div>
+        <button class="secondary-btn" onclick="showPage('hadith')">العودة للأحاديث</button>
+      </div>
+
+    </section>
+
+    <!-- السيرة النبوية -->
+    <section class="page" id="seerah">
+
+      <div class="page-heading">
+        <span>☪</span>
+        <h2>السيرة النبوية</h2>
+        <p>نتعلم من حياة رسول الله ﷺ</p>
+      </div>
+
+      <div class="panel">
+        <div id="seerahContent" class="content-grid"></div>
+      </div>
+
+    </section>
+
+    <!-- تعلم دينك -->
+    <section class="page" id="learning">
+
+      <div class="page-heading">
+        <span>✦</span>
+        <h2>تعلم دينك</h2>
+        <p>علم نافع وعمل صالح</p>
+      </div>
+
+      <div class="panel">
+        <div id="learningContent" class="content-grid"></div>
+      </div>
+
+    </section>
+
+    <!-- تفاصيل الدروس -->
+    <section class="page" id="learningDetails">
+
+      <div class="page-heading">
+        <span>✦</span>
+        <h2>تفاصيل الدرس</h2>
+      </div>
+
+      <div class="panel">
+        <div id="learningDetailsContent"></div>
+        <button class="secondary-btn" onclick="showPage('learning')">العودة للدروس</button>
+      </div>
+
+    </section>
+
+    <!-- المكتبة -->
+    <section class="page" id="library">
+
+      <div class="page-heading">
+        <span>▤</span>
+        <h2>المكتبة الإسلامية</h2>
+        <p>مراجع ومصادر للعلم والمعرفة</p>
+      </div>
+
+      <div class="panel">
+        <div id="libraryContent" class="content-grid"></div>
+      </div>
+
+    </section>
+
+    <!-- وردي وإنجازاتي -->
+    <section class="page" id="wird">
+
+      <div class="page-heading">
+        <span>♡</span>
+        <h2>وردي وإنجازاتي</h2>
+        <p>خطوات صغيرة تصنع أثرًا كبيرًا</p>
+      </div>
+
+      <div class="panel">
+        <h3>وردي اليومي</h3>
+        <div id="wirdTasks"></div>
+        <div id="wirdProgress"></div>
+        <button id="resetWird" class="secondary-btn">إعادة ضبط الورد</button>
+      </div>
+
+      <div class="panel">
+        <h3>إنجازاتي السابقة</h3>
+        <div id="wirdAchievements"></div>
+      </div>
+
+    </section>
+
+    <!-- اليوميات -->
+    <section class="page" id="journal">
+
+      <div class="page-heading">
+        <span>✎</span>
+        <h2>يومياتي</h2>
+        <p>مساحة خاصة للتأمل والكتابة</p>
+      </div>
+
+      <div class="panel">
+        <div id="journalContent"></div>
+      </div>
+
+    </section>
+
+<!-- الصلاة -->
+<section class="page" id="prayer">
+  <div class="page-heading">
+    <span>◷</span>
+    <h2>مواقيت الصلاة</h2>
+    <p>حافظي على صلاتك، فهي صلتك بالله</p>
+  </div>
+
+  <div class="panel">
+    <label for="countrySelect">اختاري الدولة</label>
+    <select id="countrySelect" class="field">
+      <option value="">جارٍ تحميل الدول...</option>
+    </select>
+
+  <label for="cityInput">تصفية المدن (اختياري)</label>
+<input
+  id="cityInput"
+  class="field"
+  type="search"
+  placeholder="ابحثي داخل قائمة المدن..."
+  autocomplete="off"
+>
+
+    <div id="citySearchStatus"></div>
+
+    <label for="cityResults">اختاري المدينة من النتائج</label>
+    <select id="cityResults" class="field" disabled>
+      <option value="">ابحثي عن مدينة أولًا</option>
+    </select>
+
+    <button id="loadPrayer" class="primary-btn" disabled>
+      عرض المواقيت
+    </button>
+
+    <div id="prayerTimes"></div>
+  </div>
+</section>
+
+
+    <!-- المفضلة -->
+    <section class="page" id="favorites">
+
+      <div class="page-heading">
+        <span>☆</span>
+        <h2>المفضلة</h2>
+        <p>كل ما أحببتِ الاحتفاظ به</p>
+      </div>
+
+      <div class="panel">
+        <div id="favoritesContent"></div>
+      </div>
+
+    </section>
+
+    <footer class="site-footer">
+      <span>❀</span>
+      <p>مأوى الروح</p>
+      <p>اللهم اجعل هذا العمل خالصًا لوجهك الكريم.</p>
+    </footer>
+
+  </main>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="MawaAlRoh.js"></script>
+
+</body>
+</html>
